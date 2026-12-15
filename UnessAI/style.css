@@ -1,0 +1,306 @@
+/* CSS for style */
+
+/* The grey desk behind the paper */
+body {
+  background: #d9d9d9;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+/* The white sheet of paper. 8.5in x 11in is US Letter size. */
+.page {
+  position: relative;            /* lets the header sit in the corner */
+  background: white;
+  width: 8.5in;
+  max-width: 100%;               /* shrinks on small screens */
+  min-height: 11in;
+  margin: 0 auto;                /* centers the paper */
+  padding: 1in;                  /* MLA: 1 inch margins */
+  box-sizing: border-box;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+
+  /* MLA text rules */
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 2;                /* 2 = double spaced */
+  color: black;
+}
+
+/* Smith 1: top right, half an inch from the top */
+.running-header {
+  position: absolute;
+  top: 0.5in;
+  right: 1in;
+}
+
+/* Name / course / date: left aligned, double spaced */
+.heading-block {
+  margin: 0;
+  text-indent: 0;
+}
+
+/* Title: centered, normal weight */
+.essay-title {
+  text-align: center;
+  font-size: 12pt;
+  font-weight: normal;
+  margin: 0;
+}
+
+/* Paragraphs: first line indented half an inch, no gap between them */
+p {
+  margin: 0;
+  text-indent: 0.5in;
+}
+
+/* Print like real paper: remove the grey desk and shadow */
+@media print {
+  body { background: white; padding: 0; }
+  .page { box-shadow: none; }
+}
+
+/* ---------- Fancy start button ---------- */
+
+/* Makes room at the top so the bar doesn't cover the paper */
+body {
+  padding-top: 4.5rem;
+}
+
+#protected-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  background: #fff4ce;
+  border-bottom: 1px solid #e3d4a0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #323130;
+  transition: transform 0.4s ease;
+}
+
+/* Slides up out of view after clicking */
+#protected-bar.dismissed {
+  transform: translateY(-100%);
+}
+
+.pv-label {
+  font-weight: 600;
+}
+
+.pv-text {
+  flex: 1;
+}
+
+#start-btn {
+  padding: 0.25rem 0.9rem;
+  font-family: inherit;
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid #8a8886;
+  cursor: pointer;
+}
+
+#start-btn:hover {
+  background: #f3f2f1;
+}
+
+@media print {
+  #protected-bar { display: none; }
+}
+
+/* ---------- Animations ---------- */
+
+/* Blinking cursor */
+.typing::after {
+  content: "|";
+  animation: blink 0.8s steps(1) infinite;
+}
+
+/* AI text: red, robotic, impossible to miss */
+.ai-text {
+  font-family: "Roboto Mono", Consolas, monospace;
+  font-size: 10.5pt;
+  font-weight: bold;
+  color: #b00020;
+}
+
+/* Transparent for highlighting AI without pink */
+.selected .ai-text {
+  background: transparent;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.selected {
+  background: #b3d4fc;
+}
+
+.pasted {
+  animation: paste-flash 0.8s ease-out;
+}
+
+/* Popup image */
+.popup-image {
+  position: absolute;      /* placed using top/left from the script */
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.popup-image.visible {
+  opacity: 1;
+}
+
+@keyframes paste-flash {
+  from { background: #fff3a3; }
+  to   { background: transparent; }
+}
+
+/* Flash everything red */
+.page.ai-flash p,
+.page.ai-flash h1,
+.page.ai-flash .running-header {
+  font-family: "Roboto Mono", Consolas, monospace;
+  font-size: 10.5pt;
+  font-weight: bold;
+  color: #b00020;
+  background: #fde7e9;
+}
+
+/* ---------- GLITCH EFFECTS (switched on by the "glitch" action) ---------- */
+
+/* SHAKE: the whole page jitters */
+.page.fx-shake {
+  animation: fx-shake 0.15s steps(2) infinite;
+}
+@keyframes fx-shake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-4px, 2px); }
+  50%  { transform: translate(3px, -3px); }
+  75%  { transform: translate(-2px, -2px); }
+  100% { transform: translate(2px, 3px); }
+}
+
+/* RGB: red and cyan ghost edges on all text */
+.page.fx-rgb {
+  text-shadow: -2px 0 rgba(255, 0, 0, 0.8), 2px 0 rgba(0, 255, 255, 0.8);
+}
+
+/* SKEW: the page lurches sideways */
+.page.fx-skew {
+  animation: fx-skew 0.12s steps(2) infinite;
+}
+@keyframes fx-skew {
+  0%   { transform: skewX(-3deg); }
+  100% { transform: skewX(2deg); }
+}
+
+/* BLUR: the page goes out of focus */
+.page.fx-blur {
+  filter: blur(1.5px);
+}
+
+/* RED: the paper itself turns pink */
+.page.fx-red {
+  background: #fde7e9;
+}
+
+/* DIM: the text fades to grey */
+.page.fx-dim {
+  color: #bbb;
+}
+
+/* SCAN: old-monitor scanlines over the page */
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+.page.fx-scan::after {
+  opacity: 1;
+}
+
+/* OFF SCREEN */
+#blackout {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition-property: opacity;
+  z-index: 1000;
+}
+#blackout.on {
+  opacity: 1;
+}
+
+/* Images that sit on the screen itself, above the blackout */
+.popup-image.screen-image {
+  position: fixed;
+  z-index: 2000;
+}
+
+/* INVERT: black and white swap. Harsh, so use rarely and very briefly. */
+.page.fx-invert {
+  filter: invert(1);
+}
+
+/* ---------- Ending: the clickable file on the black screen ---------- */
+#finale-btn {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0;
+  transition-property: opacity;
+}
+
+#finale-btn.visible {
+  opacity: 1;
+}
+
+#finale-btn img {
+  width: 96px;
+  height: auto;
+}
+
+/* The faint blue box a desktop icon gets when you point at it */
+#finale-btn:hover,
+#finale-btn:focus-visible {
+  background: rgba(120, 170, 255, 0.18);
+  border-color: rgba(150, 190, 255, 0.5);
+  outline: none;
+}
+
